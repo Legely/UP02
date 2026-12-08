@@ -1,0 +1,6 @@
+# Build intermediates
+**/obj/
+**/bin/Debug/
+.vs/
+*.user
+*.suo

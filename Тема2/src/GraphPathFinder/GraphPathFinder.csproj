@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net7.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RollForward>Major</RollForward>
+    <RootNamespace>GraphPathFinder</RootNamespace>
+    <AssemblyName>GraphPathFinder</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\GraphPathFinder.Core\GraphPathFinder.Core.csproj" />
+  </ItemGroup>
+</Project>
