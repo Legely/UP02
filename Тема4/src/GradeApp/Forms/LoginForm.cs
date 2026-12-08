@@ -14,14 +14,16 @@ namespace GradeApp.Forms
         public LoginForm()
         {
             Text = "Вход — Учёт успеваемости";
-            Size = new System.Drawing.Size(360, 190);
+            ClientSize = new System.Drawing.Size(360, 150);
             FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
+            AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(new Label { Text = "Логин:", Left = 30, Top = 23, AutoSize = true });
             Controls.Add(_txtLogin);
             Controls.Add(new Label { Text = "Пароль:", Left = 30, Top = 58, AutoSize = true });
             Controls.Add(_txtPassword);
-            var btn = new Button { Text = "Войти", Left = 130, Top = 95, Width = 180 };
+            var btn = new Button { Text = "Войти", Left = 130, Top = 95, Width = 180, Height = 30 };
             btn.Click += (s, e) => Login();
             AcceptButton = btn;
             Controls.Add(btn);

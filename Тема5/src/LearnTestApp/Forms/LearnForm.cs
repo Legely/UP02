@@ -15,16 +15,31 @@ namespace LearnTestApp.Forms
             _storage = storage;
             _current = topic;
             Text = "Обучение";
-            Size = new System.Drawing.Size(640, 460);
+            Size = new System.Drawing.Size(700, 500);
+            MinimumSize = new System.Drawing.Size(540, 400);
+            StartPosition = FormStartPosition.CenterParent;
+            AutoScaleMode = AutoScaleMode.Font;
+            Padding = new Padding(16);
 
-            var lblTitle = new Label { Text = topic.Title, Left = 20, Top = 12, AutoSize = true, Font = new System.Drawing.Font("Segoe UI", 14, System.Drawing.FontStyle.Bold) };
-            var txtTheory = new TextBox { Left = 20, Top = 48, Width = 580, Height = 180, Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Font = new System.Drawing.Font("Segoe UI", 10) };
-            var txtExample = new TextBox { Left = 20, Top = 258, Width = 580, Height = 110, Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Both, Font = new System.Drawing.Font("Consolas", 10), BackColor = System.Drawing.Color.AliceBlue };
+            var lblTitle = new Label { Text = topic.Title, Dock = DockStyle.Top, Height = 36, Font = new System.Drawing.Font("Segoe UI", 14, System.Drawing.FontStyle.Bold) };
+            var txtTheory = new TextBox { Dock = DockStyle.Fill, Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Font = new System.Drawing.Font("Segoe UI", 10) };
+            var txtExample = new TextBox { Dock = DockStyle.Fill, Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Both, Font = new System.Drawing.Font("Consolas", 10), BackColor = System.Drawing.Color.AliceBlue };
 
-            var btnPrev = new Button { Text = "< Предыдущая", Left = 20, Top = 380, Width = 130 };
-            var btnNext = new Button { Text = "Следующая >", Left = 470, Top = 380, Width = 130 };
+            var nav = new Panel { Dock = DockStyle.Bottom, Height = 42, Padding = new Padding(0, 8, 0, 0) };
+            var btnPrev = new Button { Text = "< Предыдущая", Dock = DockStyle.Left, Width = 140 };
+            var btnNext = new Button { Text = "Следующая >", Dock = DockStyle.Right, Width = 140 };
             btnPrev.Click += (s, e) => MoveTopic(-1, lblTitle, txtTheory, txtExample);
             btnNext.Click += (s, e) => MoveTopic(1, lblTitle, txtTheory, txtExample);
+            nav.Controls.Add(btnPrev);
+            nav.Controls.Add(btnNext);
+
+            var body = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2 };
+            body.RowStyles.Add(new RowStyle(SizeType.Percent, 60));
+            body.RowStyles.Add(new RowStyle(SizeType.Percent, 40));
+            txtTheory.Margin = new Padding(0, 4, 0, 8);
+            txtExample.Margin = new Padding(0, 4, 0, 4);
+            body.Controls.Add(txtTheory, 0, 0);
+            body.Controls.Add(txtExample, 0, 1);
 
             Action fill = () =>
             {
@@ -34,7 +49,9 @@ namespace LearnTestApp.Forms
             };
             fill();
 
-            Controls.AddRange(new Control[] { lblTitle, txtTheory, txtExample, btnPrev, btnNext });
+            Controls.Add(body);
+            Controls.Add(nav);
+            Controls.Add(lblTitle);
         }
 
         private void MoveTopic(int delta, Label lblTitle, TextBox txtTheory, TextBox txtExample)

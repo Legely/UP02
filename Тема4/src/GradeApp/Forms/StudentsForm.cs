@@ -9,25 +9,27 @@ namespace GradeApp.Forms
     public class StudentsForm : Form
     {
         private readonly Database _db = new Database();
-        private readonly DataGridView _grid = new DataGridView { Dock = DockStyle.Fill, ReadOnly = true, AllowUserToAddRows = false };
-        private readonly ComboBox _cbGroup = new ComboBox { Left = 90, Top = 8, Width = 140, DropDownStyle = ComboBoxStyle.DropDownList };
+        private readonly DataGridView _grid = new DataGridView { Dock = DockStyle.Fill, ReadOnly = true, AllowUserToAddRows = false, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill };
+        private readonly ComboBox _cbGroup = new ComboBox { Width = 140, DropDownStyle = ComboBoxStyle.DropDownList, Margin = new Padding(0, 3, 8, 3) };
 
         public StudentsForm(string role)
         {
             Text = "Учёт успеваемости — студенты (" + role + ")";
-            Size = new System.Drawing.Size(760, 520);
-            var top = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 42, Padding = new Padding(6) };
-            top.Controls.Add(new Label { Text = "Группа:", AutoSize = true, Padding = new Padding(0, 8, 0, 0) });
+            Size = new System.Drawing.Size(800, 540);
+            StartPosition = FormStartPosition.CenterScreen;
+            AutoScaleMode = AutoScaleMode.Font;
+            var top = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = true, Padding = new Padding(8) };
+            top.Controls.Add(new Label { Text = "Группа:", AutoSize = true, Margin = new Padding(0, 7, 6, 3) });
             top.Controls.Add(_cbGroup);
-            var btnAll = new Button { Text = "Все", Width = 60 };
+            var btnAll = new Button { Text = "Все", Width = 65, Height = 28 };
             btnAll.Click += (s, e) => { _cbGroup.SelectedIndex = -1; LoadStudents(null); };
-            var btnAdd = new Button { Text = "Добавить", Width = 100 };
+            var btnAdd = new Button { Text = "Добавить", Width = 95, Height = 28 };
             btnAdd.Click += (s, e) => EditStudent(null);
-            var btnEdit = new Button { Text = "Изменить", Width = 100 };
+            var btnEdit = new Button { Text = "Изменить", Width = 95, Height = 28 };
             btnEdit.Click += (s, e) => EditStudent(GetSelectedId());
-            var btnDelete = new Button { Text = "Удалить", Width = 90 };
+            var btnDelete = new Button { Text = "Удалить", Width = 90, Height = 28 };
             btnDelete.Click += (s, e) => DeleteSelected();
-            var btnGrades = new Button { Text = "Оценки", Width = 90 };
+            var btnGrades = new Button { Text = "Оценки", Width = 90, Height = 28 };
             btnGrades.Click += (s, e) => new GradesForm().ShowDialog();
             top.Controls.AddRange(new Control[] { btnAll, btnAdd, btnEdit, btnDelete, btnGrades });
 
@@ -80,7 +82,8 @@ namespace GradeApp.Forms
                 cb.SelectedValue = Convert.ToInt32(row["GroupId"]);
             }
             var dlg = new Form { Text = id.HasValue ? "Изменение студента" : "Новый студент",
-                                 Size = new System.Drawing.Size(330, 180), FormBorderStyle = FormBorderStyle.FixedDialog };
+                                 ClientSize = new System.Drawing.Size(320, 185), FormBorderStyle = FormBorderStyle.FixedDialog,
+                                 MaximizeBox = false, StartPosition = FormStartPosition.CenterParent };
             dlg.Controls.Add(new Label { Text = "Фамилия:", Left = 20, Top = 18, AutoSize = true });
             dlg.Controls.Add(ln);
             dlg.Controls.Add(new Label { Text = "Имя:", Left = 20, Top = 45, AutoSize = true });
@@ -89,7 +92,7 @@ namespace GradeApp.Forms
             dlg.Controls.Add(cb);
             dlg.Controls.Add(new Label { Text = "Дата рожд.:", Left = 20, Top = 103, AutoSize = true });
             dlg.Controls.Add(bd);
-            var ok = new Button { Text = "Сохранить", Left = 120, Top = 130, Width = 160 };
+            var ok = new Button { Text = "Сохранить", Left = 120, Top = 135, Width = 160, Height = 30 };
             ok.Click += (s, e) =>
             {
                 if (string.IsNullOrWhiteSpace(ln.Text) || string.IsNullOrWhiteSpace(fn.Text))

@@ -33,15 +33,22 @@ namespace LearnTestApp.Forms
                 _questions.AddRange(storage.LoadQuestions().Where(q => q.Topic == null));
 
             Text = "Тестирование: " + topic;
-            Size = new System.Drawing.Size(640, 460);
+            Size = new System.Drawing.Size(680, 480);
+            MinimumSize = new System.Drawing.Size(520, 380);
+            StartPosition = FormStartPosition.CenterParent;
+            AutoScaleMode = AutoScaleMode.Font;
+            Padding = new Padding(16);
 
-            _lblQ = new Label { Left = 20, Top = 50, Width = 580, Height = 60, Font = new Font("Segoe UI", 11) };
-            _lblTimer = new Label { Left = 20, Top = 14, AutoSize = true, Font = new Font("Consolas", 11, FontStyle.Bold) };
-            _optionsPanel = new FlowLayoutPanel { Left = 20, Top = 115, Width = 580, Height = 220, FlowDirection = FlowDirection.TopDown, AutoScroll = true };
-            _btnNext = new Button { Text = "Далее", Left = 20, Top = 355, Width = 580, Height = 40 };
+            _lblTimer = new Label { Dock = DockStyle.Top, Height = 28, Font = new Font("Consolas", 11, FontStyle.Bold) };
+            _lblQ = new Label { Dock = DockStyle.Top, Height = 64, Font = new Font("Segoe UI", 11), Padding = new Padding(0, 6, 0, 6) };
+            _optionsPanel = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, Padding = new Padding(0, 8, 0, 8) };
+            _btnNext = new Button { Text = "Далее", Dock = DockStyle.Bottom, Height = 40 };
             _btnNext.Click += (s, e) => NextQuestion();
 
-            Controls.AddRange(new Control[] { _lblQ, _lblTimer, _optionsPanel, _btnNext });
+            Controls.Add(_optionsPanel);
+            Controls.Add(_btnNext);
+            Controls.Add(_lblQ);
+            Controls.Add(_lblTimer);
 
             _timer.Interval = 1000;
             _timer.Tick += (s, e) =>

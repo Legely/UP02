@@ -9,16 +9,18 @@ namespace GradeApp.Forms
     public class GradesForm : Form
     {
         private readonly Database _db = new Database();
-        private readonly DataGridView _grid = new DataGridView { Dock = DockStyle.Fill, ReadOnly = true, AllowUserToAddRows = false };
+        private readonly DataGridView _grid = new DataGridView { Dock = DockStyle.Fill, ReadOnly = true, AllowUserToAddRows = false, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill };
 
         public GradesForm()
         {
             Text = "Оценки";
-            Size = new System.Drawing.Size(760, 520);
-            var top = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 42, Padding = new Padding(6) };
-            var btnSet = new Button { Text = "Выставить оценку", Width = 140 };
+            Size = new System.Drawing.Size(780, 520);
+            StartPosition = FormStartPosition.CenterParent;
+            AutoScaleMode = AutoScaleMode.Font;
+            var top = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Padding = new Padding(8) };
+            var btnSet = new Button { Text = "Выставить оценку", AutoSize = true, Height = 28 };
             btnSet.Click += (s, e) => SetGrade();
-            var btnAvg = new Button { Text = "Средний балл", Width = 120 };
+            var btnAvg = new Button { Text = "Средний балл", AutoSize = true, Height = 28 };
             btnAvg.Click += (s, e) =>
             {
                 var dt = _db.GetAverageGrades();
@@ -43,15 +45,15 @@ namespace GradeApp.Forms
             var cbSub = new ComboBox { Left = 120, Top = 45, Width = 200, DropDownStyle = ComboBoxStyle.DropDownList,
                 DataSource = subjects, DisplayMember = "Name", ValueMember = "Id" };
             var num = new NumericUpDown { Left = 120, Top = 75, Width = 80, Minimum = 2, Maximum = 5, Value = 5 };
-            var dlg = new Form { Text = "Выставление оценки", Size = new System.Drawing.Size(360, 160),
-                                 FormBorderStyle = FormBorderStyle.FixedDialog };
+            var dlg = new Form { Text = "Выставление оценки", ClientSize = new System.Drawing.Size(360, 165),
+                                 FormBorderStyle = FormBorderStyle.FixedDialog, MaximizeBox = false, StartPosition = FormStartPosition.CenterParent };
             dlg.Controls.Add(new Label { Text = "Студент:", Left = 20, Top = 18, AutoSize = true });
             dlg.Controls.Add(cbSt);
             dlg.Controls.Add(new Label { Text = "Предмет:", Left = 20, Top = 48, AutoSize = true });
             dlg.Controls.Add(cbSub);
             dlg.Controls.Add(new Label { Text = "Оценка:", Left = 20, Top = 78, AutoSize = true });
             dlg.Controls.Add(num);
-            var ok = new Button { Text = "Сохранить", Left = 120, Top = 110, Width = 200 };
+            var ok = new Button { Text = "Сохранить", Left = 120, Top = 115, Width = 200, Height = 30 };
             ok.Click += (s, e) =>
             {
                 try

@@ -16,18 +16,20 @@ namespace LearnTestApp.Forms
         public AuthForm()
         {
             Text = "Обучающее приложение — вход";
-            Size = new System.Drawing.Size(360, 210);
+            ClientSize = new System.Drawing.Size(360, 175);
             FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
+            AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(new Label { Text = "Логин:", Left = 30, Top = 23, AutoSize = true });
             Controls.Add(_txtLogin);
             Controls.Add(new Label { Text = "Пароль:", Left = 30, Top = 55, AutoSize = true });
             Controls.Add(_txtPass);
             Controls.Add(new Label { Text = "Имя (рег.):", Left = 30, Top = 87, AutoSize = true });
             Controls.Add(_txtName);
-            var btnIn = new Button { Text = "Войти", Left = 40, Top = 125, Width = 120 };
+            var btnIn = new Button { Text = "Войти", Left = 30, Top = 125, Width = 130, Height = 30 };
             btnIn.Click += (s, e) => Enter(false);
-            var btnReg = new Button { Text = "Регистрация", Left = 180, Top = 125, Width = 130 };
+            var btnReg = new Button { Text = "Регистрация", Left = 180, Top = 125, Width = 130, Height = 30 };
             btnReg.Click += (s, e) => Enter(true);
             Controls.Add(btnIn);
             Controls.Add(btnReg);

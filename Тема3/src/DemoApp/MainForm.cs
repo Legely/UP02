@@ -21,18 +21,40 @@ namespace DemoApp
         public MainForm()
         {
             Text = "Демонстрация библиотеки MyComponents";
-            Size = new Size(760, 520);
+            Size = new Size(780, 560);
+            MinimumSize = new Size(640, 460);
+            StartPosition = FormStartPosition.CenterScreen;
+            AutoScaleMode = AutoScaleMode.Font;
+            Padding = new Padding(12);
 
-            _txtName = new LabeledTextBox { Caption = "Название товара:", Left = 20, Top = 20, Width = 400 };
+            var topPanel = new TableLayoutPanel
+            {
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                ColumnCount = 1,
+                Padding = new Padding(0, 0, 0, 8)
+            };
+
+            _txtName = new LabeledTextBox { Caption = "Название товара:", Dock = DockStyle.Top, Margin = new Padding(0, 2, 0, 4) };
             _txtName.ValidationRule = LabeledTextBox.RequiredRule();
 
-            _txtCount = new LabeledTextBox { Caption = "Количество:", Left = 20, Top = 55, Width = 400 };
+            _txtCount = new LabeledTextBox { Caption = "Количество:", Dock = DockStyle.Top, Margin = new Padding(0, 2, 0, 6) };
             _txtCount.ValidationRule = LabeledTextBox.IntRule(1, 1000);
 
-            var btnAdd = new Button { Text = "Добавить на диаграмму", Left = 20, Top = 95, Width = 200 };
+            var btnRow = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                WrapContents = true,
+                Margin = new Padding(158, 2, 0, 4)
+            };
+
+            var btnAdd = new Button { Text = "Добавить на диаграмму", AutoSize = true, Height = 30, Margin = new Padding(0, 0, 8, 4) };
             btnAdd.Click += (s, e) => AddToChart();
 
-            var btnConfirm = new Button { Text = "Диалог подтверждения", Left = 235, Top = 95, Width = 185 };
+            var btnConfirm = new Button { Text = "Диалог подтверждения", AutoSize = true, Height = 30, Margin = new Padding(0, 0, 8, 4) };
             btnConfirm.Click += (s, e) =>
             {
                 bool ok = ConfirmHelper.Ask("Очистить диаграмму?");
@@ -40,7 +62,7 @@ namespace DemoApp
                 if (ok) { _chart.SetData(new KeyValuePair<string, double>[0]); RefreshChart(); }
             };
 
-            var btnMoney = new Button { Text = "Форматирование", Left = 20, Top = 130, Width = 200 };
+            var btnMoney = new Button { Text = "Форматирование", AutoSize = true, Height = 30, Margin = new Padding(0, 0, 0, 4) };
             btnMoney.Click += (s, e) =>
             {
                 MessageBox.Show("Деньги: " + Formatter.Money(1234.5m) + Environment.NewLine +
@@ -49,10 +71,18 @@ namespace DemoApp
                 Logger.Info("Демонстрация Formatter");
             };
 
-            _chart = new SimpleBarChart { Left = 20, Top = 175, Width = 700, Height = 220 };
-            _lstLog = new ListBox { Left = 20, Top = 405, Width = 700, Height = 70, Font = new Font("Consolas", 9) };
+            btnRow.Controls.AddRange(new Control[] { btnAdd, btnConfirm, btnMoney });
+            topPanel.Controls.Add(_txtName);
+            topPanel.Controls.Add(_txtCount);
+            topPanel.Controls.Add(btnRow);
 
-            Controls.AddRange(new Control[] { _txtName, _txtCount, btnAdd, btnConfirm, btnMoney, _chart, _lstLog });
+            _chart = new SimpleBarChart { Dock = DockStyle.Fill, MinimumSize = new Size(200, 160) };
+            _lstLog = new ListBox { Dock = DockStyle.Bottom, Height = 90, Font = new Font("Consolas", 9) };
+
+            Controls.Add(_chart);
+            Controls.Add(_lstLog);
+            Controls.Add(topPanel);
+
             FormClosing += (s, e) => Logger.Info("Приложение закрыто");
             Logger.Info("Приложение запущено");
         }

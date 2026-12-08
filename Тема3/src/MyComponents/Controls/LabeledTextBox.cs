@@ -36,9 +36,9 @@ namespace MyComponents.Controls
 
         public LabeledTextBox()
         {
-            Height = 30;
-            _label = new Label { AutoSize = false, Width = 140, TextAlign = ContentAlignment.MiddleRight, Top = 6 };
-            _textBox = new TextBox { Left = 145, Top = 6, Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
+            Height = 32;
+            _label = new Label { AutoSize = false, Width = 150, Height = 24, TextAlign = ContentAlignment.MiddleRight, Left = 0, Top = 4 };
+            _textBox = new TextBox { Left = 158, Top = 4, Width = Math.Max(60, Width - 160), Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
             Controls.Add(_label);
             Controls.Add(_textBox);
             _textBox.TextChanged += (s, e) => ValidateInput();
